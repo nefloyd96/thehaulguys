@@ -14,6 +14,7 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'Contact', href: '/contact' },
+  { label: 'My Account', href: '/dashboard' },
 ]
 
 export const SERVICE_AREA = [

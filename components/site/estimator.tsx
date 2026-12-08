@@ -194,11 +194,12 @@ export function Estimator() {
               pay.
             </p>
             <a
-              href={emailLink}
+              href={`/book?${new URLSearchParams({ tier: tier.id, promo: String(promo), sameDay: String(addOns.sameDay), cleanup: String(addOns.cleanup), infestation, discount }).toString()}`}
               className="mt-6 inline-flex min-h-14 items-center justify-center rounded-lg bg-brand px-6 text-lg font-extrabold text-white shadow-lg transition-colors hover:bg-brand-hover"
             >
-              Email This Estimate
+              Request a Pickup
             </a>
+            <a href={emailLink} className="mt-4 text-center text-sm font-semibold text-blue-100 underline underline-offset-4">Or email this estimate</a>
           </aside>
         </div>
       </div>

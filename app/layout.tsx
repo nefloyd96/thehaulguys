@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="en" className={`bg-background ${archivo.variable} ${inter.variable}`}>
       <body className="pb-20 antialiased md:pb-0">
         <SiteHeader />
         <main>{children}</main>
