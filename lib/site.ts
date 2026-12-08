@@ -57,5 +57,6 @@ export const VOLUME_TIERS: VolumeTier[] = [
 ]
 
 export function formatRange(min: number, max: number) {
-  return min === max ? `$${min}` : `$${min} – $${max}`
+  const amount = (value: number) => `$${Number.isInteger(value) ? value : value.toFixed(2)}`
+  return min === max ? amount(min) : `${amount(min)} – ${amount(max)}`
 }
