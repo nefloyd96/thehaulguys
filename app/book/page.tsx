@@ -20,6 +20,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
   if (error || !user) redirect(`/auth/login?next=${encodeURIComponent(`/book?${query}`)}`)
-  const { data: blocks, error: blocksError } = await supabase.from('availability_blocks').select('blocked_date,time_slot').gte('blocked_date', new Date().toISOString().slice(0, 10)).order('blocked_date', { ascending: true })
-  return <PickupRequest tier={tier} promo={promo} sameDay={sameDay} cleanup={cleanup} infestation={infestation} discount={discount} email={user.email ?? ''} blocks={blocks ?? []} blocksError={!!blocksError} />
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+  const { data: blocks, error: blocksError } = await supabase.from('availability_blocks').select('blocked_date,time_slot').gte('blocked_date', today).order('blocked_date', { ascending: true })
+  return <PickupRequest tier={tier} promo={promo} sameDay={sameDay} cleanup={cleanup} infestation={infestation} discount={discount} blocks={blocks ?? []} blocksError={!!blocksError} />
 }
