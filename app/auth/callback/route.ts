@@ -8,7 +8,10 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient()
     const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) return NextResponse.redirect(new URL(destination, request.url))
+    if (!error) {
+      const params = new URLSearchParams({ confirmed: '1', next: destination })
+      return new NextResponse(null, { status: 303, headers: { Location: `/auth/login?${params}` } })
+    }
   }
-  return NextResponse.redirect(new URL('/auth/login?error=confirmation', request.url))
+  return new NextResponse(null, { status: 303, headers: { Location: '/auth/login?error=confirmation' } })
 }

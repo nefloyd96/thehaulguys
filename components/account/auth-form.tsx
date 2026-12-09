@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
-export function AuthForm({ next }: { next: string }) {
+export function AuthForm({ next, confirmation }: { next: string; confirmation?: 'success' | 'error' }) {
   const [signup, setSignup] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -20,11 +20,10 @@ export function AuthForm({ next }: { next: string }) {
     const supabase = createClient()
     try {
       if (signup) {
-        const callback = new URL(process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth/callback`)
-        callback.searchParams.set('next', next)
+        const callback = process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth/callback`
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: { emailRedirectTo: callback.toString(), data: { full_name: String(form.get('name') || '').trim(), phone: String(form.get('phone') || '').trim() } },
+          options: { emailRedirectTo: callback, data: { full_name: String(form.get('name') || '').trim(), phone: String(form.get('phone') || '').trim() } },
         })
         if (error) {
           setMessage(error.status === 429 ? 'Too many attempts. Please try again later.' : error.message.toLowerCase().includes('password') ? 'Please choose a stronger password.' : 'We could not create your account. Please try again.')
@@ -58,6 +57,7 @@ export function AuthForm({ next }: { next: string }) {
         <h1 className="text-3xl font-black text-navy">{signup ? 'Create an account' : 'Welcome back'}</h1>
         <p className="text-muted-foreground">{signup ? 'Create an account to keep track of your haul.' : 'Sign in to see your bookings and invoices.'}</p>
       </div>
+      {confirmation && <div role="status" className="mt-6 rounded-lg bg-accent p-4 text-sm text-accent-foreground">{confirmation === 'success' ? <>Your email is confirmed. You can sign in below or <a href={next} className="font-bold underline underline-offset-4">continue to your account</a>.</> : 'We could not complete this confirmation link. It may have expired or already been used. If your email is confirmed, you can sign in below.'}</div>}
       <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
         {signup && <><label className="flex flex-col gap-2 text-sm font-bold" htmlFor="name">Full name<input id="name" name="name" required maxLength={120} autoComplete="name" className={inputClass} /></label><label className="flex flex-col gap-2 text-sm font-bold" htmlFor="phone">Phone number<input id="phone" name="phone" required maxLength={30} type="tel" autoComplete="tel" className={inputClass} /></label></>}
         <label className="flex flex-col gap-2 text-sm font-bold" htmlFor="email">Email<input id="email" name="email" type="email" required maxLength={254} autoComplete="email" className={inputClass} /></label>
