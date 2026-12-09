@@ -30,7 +30,7 @@ export function PreFooterCta() {
             Call {SITE.phone}
           </a>
           <Link
-            href="/pricing#estimator"
+            href="/contact"
             className="inline-flex min-h-14 items-center justify-center rounded-lg bg-white/10 px-8 text-lg font-extrabold text-white ring-2 ring-white/30 hover:bg-white/20"
           >
             Get Free Fast Quote
