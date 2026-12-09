@@ -13,7 +13,7 @@ export function CtaButtons({ quoteLabel = 'Get Free Quote' }: { quoteLabel?: str
         Call {SITE.phone}
       </a>
       <Link
-        href="/contact"
+        href="/pricing#estimator"
         className="inline-flex min-h-14 items-center justify-center rounded-lg bg-white/10 px-7 text-lg font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/20"
       >
         {quoteLabel}
