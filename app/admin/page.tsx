@@ -10,7 +10,9 @@ export const dynamic = 'force-dynamic'
 export default async function AdminPage() {
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
-  if (error || !user || user.email?.toLowerCase() !== 'deon@thehaulguys.net' || !user.email_confirmed_at) redirect('/')
+  if (error || !user || !user.email_confirmed_at) redirect('/')
+  const { data: isAdmin, error: adminError } = await supabase.rpc('is_admin')
+  if (adminError || isAdmin !== true) redirect('/')
   const [bookings, blocks, invoices] = await Promise.all([
     supabase.from('bookings').select('id,customer_id,service_type,scheduled_date,time_slot,address,zip_code,estimated_volume,estimated_min_price,estimated_max_price,status,admin_notes,created_at').order('created_at', { ascending: false }),
     supabase.from('availability_blocks').select('id,blocked_date,time_slot,reason').order('blocked_date', { ascending: true }),
