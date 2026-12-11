@@ -14,6 +14,7 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'Contact', href: '/contact' },
+  { label: 'My Account', href: '/dashboard' },
 ]
 
 export const SERVICE_AREA = [
@@ -57,5 +58,6 @@ export const VOLUME_TIERS: VolumeTier[] = [
 ]
 
 export function formatRange(min: number, max: number) {
-  return min === max ? `$${min}` : `$${min} – $${max}`
+  const amount = (value: number) => `$${Number.isInteger(value) ? value : value.toFixed(2)}`
+  return min === max ? amount(min) : `${amount(min)} – ${amount(max)}`
 }

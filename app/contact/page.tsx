@@ -64,8 +64,7 @@ export default function ContactPage() {
               <Camera className="size-8 text-red-400" aria-hidden="true" />
               <h2 className="mt-3 text-xl font-extrabold">Faster: Snap a Photo</h2>
               <p className="mt-1 text-blue-100">
-                Tap the <strong className="text-white">AI Photo Quote</strong> button in the corner, upload a picture
-                of your junk, and get an instant estimate.
+                Tap the <strong className="text-white">Photo Quote</strong> button in the corner to email your photos and pickup details to Deon.
               </p>
             </div>
           </div>
